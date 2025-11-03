@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "Gabriel Tiago",
+    "email": "xnote8022@gmail.com",
+    "senha": "102030",
+    "tipo": "admin",
+    "dataCriacao": "2025-10-21"
+  },
+  {
+    "id": 2,
+    "nome": "Tiago Da Silva",
+    "email": "gabriellrodrigues987@gmail.com",
+    "senha": "123456",
+    "tipo": "admin",
+    "dataCriacao": "2025-10-22"
+  },
+  {
+    "id": 3,
+    "nome": "pedro augusto",
+    "email": "sirlenesposto1034@gmail.com",
+    "senha": "123456",
+    "tipo": "admin",
+    "dataCriacao": "2025-10-27"
+  }
+]

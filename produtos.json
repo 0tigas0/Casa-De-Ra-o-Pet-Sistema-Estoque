@@ -1,0 +1,226 @@
+[
+  {
+    "id": 2,
+    "nome": "Inseticida Raticida Granulado Kellmat 25g",
+    "preco": 3,
+    "estoque": 36,
+    "minimo": 10,
+    "foto": "https://ibassets.com.br/ib.item.image.big/b-35af9a7e4d0e4601b05c5efc26d81a99.jpeg"
+  },
+  {
+    "id": 3,
+    "nome": "Raticida Granulado 01 Sache 25g Kelldrin",
+    "preco": 3,
+    "estoque": 12,
+    "minimo": 10,
+    "foto": "https://cdn.leroymerlin.com.br/products/raticida_granulado_01_sache_25g_91024143_058c_600x600.jpg"
+  },
+  {
+    "id": 4,
+    "nome": "Rotor Mosquicida 25g - Vetoquinol",
+    "preco": 7.5,
+    "estoque": 28,
+    "minimo": 10,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_681410-MLB85307111664_062025-O.webp"
+  },
+  {
+    "id": 5,
+    "nome": "Fita Rolo Cola Mosca Mosquito Armadilha Mosca",
+    "preco": 3,
+    "estoque": 17,
+    "minimo": 5,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_992396-MLB76956690638_062024-O.webp"
+  },
+  {
+    "id": 6,
+    "nome": "Suplemento Vítaminico Aves Biotrin Complexo Vitaminico 20ml",
+    "preco": 13.9,
+    "estoque": 1,
+    "minimo": 2,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_839653-MLB91540803876_092025-F.webp"
+  },
+  {
+    "id": 7,
+    "nome": "Suplemento Vitaminico Para Aves Biotrin 100ps 20ml Passaros",
+    "preco": 13.9,
+    "estoque": 2,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_692181-MLB77700305564_072024-O.webp"
+  },
+  {
+    "id": 8,
+    "nome": "Biotrin 20ml Para Aves - Muda De Penas ",
+    "preco": 13,
+    "estoque": 0,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_823583-MLU70652294521_072023-O.webp"
+  },
+  {
+    "id": 9,
+    "nome": "Avitrin Ps Para Aves Suplemento Vitaminico Coveli",
+    "preco": 25,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_923675-MLB31783149182_082019-O.webp"
+  },
+  {
+    "id": 10,
+    "nome": "Avitrin Antibiótico Para Aves De 10 Ml Doentes E Debilitados ",
+    "preco": 25,
+    "estoque": 5,
+    "minimo": 2,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOQksZ2hBX1jjcLy4uwxydgzyPs8SFAeIteyZOlTztF5p0GPk-"
+  },
+  {
+    "id": 11,
+    "nome": "Avitrin Reprodução Suplemento Vitaminico 15 Ml",
+    "preco": 25,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_614249-MLB43940006155_102020-O.webp"
+  },
+  {
+    "id": 12,
+    "nome": "Vitamina Para Passarinho Biotrin Fertilidade E Reprodução",
+    "preco": 15,
+    "estoque": 5,
+    "minimo": 2,
+    "foto": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSYQKt2kkPVgcvDxhISvYpr2Qr5qXqef59N10YbtJqpfHLN-XpN"
+  },
+  {
+    "id": 13,
+    "nome": "K-othrine Sc 30ml Inseticida P/ Barata, Formiga, Mosca",
+    "preco": 20,
+    "estoque": 4,
+    "minimo": 2,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_676570-MLB82047534997_012025-O.webp"
+  },
+  {
+    "id": 14,
+    "nome": "Tylotrat Sm 20ml - Melhor Remédio Para Microplasmose",
+    "preco": 26,
+    "estoque": 6,
+    "minimo": 2,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdujxXROSrikkA5Nn0hyjHBjQcTD3_wNqESh7a5yN_e-ZmFL58"
+  },
+  {
+    "id": 15,
+    "nome": "Avitrin Cálcio Coveli 15ml",
+    "preco": 25,
+    "estoque": 0,
+    "minimo": 2,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_996440-MLB43113411098_082020-O.webp"
+  },
+  {
+    "id": 16,
+    "nome": "Pássaros Com Peito Seco Avitrin Antibiotico 10 Ml",
+    "preco": 20,
+    "estoque": 3,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_867687-MLB32636294353_102019-O.webp"
+  },
+  {
+    "id": 17,
+    "nome": "Thuya Avícola Naturrich 100 Ml Bouba, Verrugas E Condilomas ",
+    "preco": 15,
+    "estoque": 3,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_661626-MLB79590520225_092024-O.webp"
+  },
+  {
+    "id": 18,
+    "nome": "Avitrin Muda",
+    "preco": 25,
+    "estoque": 0,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_880244-MLB93294531189_092025-O.jpg"
+  },
+  {
+    "id": 19,
+    "nome": "Avitrin Vermífugo 10ml Combate Vermes Verminoses Em Pássaros",
+    "preco": 20,
+    "estoque": 4,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_857942-MLB92509977124_092025-O.webp"
+  },
+  {
+    "id": 20,
+    "nome": "Suplemento Para Pássaros Cantolindo Muda - 20 Ml",
+    "preco": 20,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_662989-MLA81072960353_112024-O.webp"
+  },
+  {
+    "id": 21,
+    "nome": "Ivermectina 1mg Dogmax - Cães Até 07kg",
+    "preco": 45,
+    "estoque": 10,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_934910-MLB83507126232_042025-O.webp"
+  },
+  {
+    "id": 22,
+    "nome": "Remedio antipulgas y garrapatas para perros de 30 a 60 kg",
+    "preco": 45,
+    "estoque": 6,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_602694-MLU73552970043_122023-O.webp"
+  },
+  {
+    "id": 23,
+    "nome": "Vermífugo Natu Verm Plus Giardia Cães E Gatos 4 Comprimidos",
+    "preco": 22,
+    "estoque": 3,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_803064-MLB69763563014_062023-O.webp"
+  },
+  {
+    "id": 24,
+    "nome": "Sabonete Matacura Sarnicida E Antipulgas 80g",
+    "preco": 12.9,
+    "estoque": 4,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_933005-MLB32720234936_102019-O.webp"
+  },
+  {
+    "id": 25,
+    "nome": "Sabonete Antiseptico E Bactericida Matacura",
+    "preco": 12.9,
+    "estoque": 2,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_705540-MLB73555815254_122023-O.webp"
+  },
+  {
+    "id": 26,
+    "nome": "Cc Albium - Alimento Completo Para Pássaros - 250g",
+    "preco": 30,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_999634-MLB82915013691_032025-O.webp"
+  },
+  {
+    "id": 27,
+    "nome": "Biothon vitamínico aminoácidos minerales completos alta energía fertilidad ",
+    "preco": 50,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHvMtCqAQ5DUlwew7aAT24jg5OZFcpOpEUo0zDt-3Hlnt9SSEo"
+  },
+  {
+    "id": 28,
+    "nome": "Ração Alcon Colours 20g Para Peixes De Aquário Realça Cores",
+    "preco": 22.5,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_906136-MLA93501421587_092025-O.webp"
+  },
+  {
+    "id": 29,
+    "nome": "Ração P/ Peixes Alcon Basic Flocos 10g ",
+    "preco": 12.9,
+    "estoque": 1,
+    "minimo": 1,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_742388-MLA92321638402_092025-O.webp"
+  }
+]

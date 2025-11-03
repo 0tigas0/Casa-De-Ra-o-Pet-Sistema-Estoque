@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 3
+  },
+  {
+    "id": 2,
+    "produtoId": 2,
+    "quantidade": 2,
+    "data": "2025-10-22",
+    "valor": 6
+  },
+  {
+    "id": 3,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 3
+  },
+  {
+    "id": 4,
+    "produtoId": 3,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 3
+  },
+  {
+    "id": 5,
+    "produtoId": 3,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 3
+  },
+  {
+    "id": 6,
+    "produtoId": 21,
+    "quantidade": 2,
+    "data": "2025-10-22",
+    "valor": 90
+  },
+  {
+    "id": 7,
+    "produtoId": 18,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 25
+  },
+  {
+    "id": 8,
+    "produtoId": 15,
+    "quantidade": 1,
+    "data": "2025-10-22",
+    "valor": 25
+  },
+  {
+    "id": 9,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-23",
+    "valor": 3
+  },
+  {
+    "id": 10,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-23",
+    "valor": 3
+  },
+  {
+    "id": 11,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-23",
+    "valor": 3
+  },
+  {
+    "id": 12,
+    "produtoId": 2,
+    "quantidade": 1,
+    "data": "2025-10-23",
+    "valor": 3
+  },
+  {
+    "id": 13,
+    "produtoId": 20,
+    "quantidade": 1,
+    "data": "2025-10-23",
+    "valor": 20
+  },
+  {
+    "id": 14,
+    "produtoId": 22,
+    "quantidade": 6,
+    "data": "2025-10-23",
+    "valor": 270
+  },
+  {
+    "id": 15,
+    "produtoId": 8,
+    "quantidade": 2,
+    "data": "2025-10-23",
+    "valor": 26
+  },
+  {
+    "id": 16,
+    "produtoId": 4,
+    "quantidade": 10,
+    "data": "2025-10-24",
+    "valor": 75
+  },
+  {
+    "id": 17,
+    "produtoId": 3,
+    "quantidade": 10,
+    "data": "2025-10-27",
+    "valor": 30
+  }
+]

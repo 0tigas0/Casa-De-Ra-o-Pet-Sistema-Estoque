@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiAço - Sistema de Controle de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Área de Notificações Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Tela de Login -->
+    <div id="tela-login" class="tela-login">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="https://static.vecteezy.com/system/resources/previews/018/986/541/non_2x/portrait-of-a-welsh-corgi-dog-illustration-dog-face-logo-vector.jpg" 
+                     alt="Casa De Ração" class="login-logo">
+                <h1>Casa De Ração Pet</h1>
+                <p>Sistema de Controle de Estoque</p>
+            </div>
+
+            <form id="form-login" class="form-login">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required placeholder="seu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" required placeholder="Sua senha">
+                </div>
+                
+                <button type="submit" class="btn-primario btn-login btn-neon">🚪 Entrar no Sistema</button>
+                
+                <div class="login-info">
+                    <p><strong>Usuários para teste:</strong></p>
+                    <p>📧 admin@multiaco.com | 🔑 123456 (Administrador)</p>
+                    <p>📧 vendedor@multiaco.com | 🔑 123456 (Vendedor)</p>
+                </div>
+            </form>
+
+            <div class="cadastro-link">
+                <p>Não tem conta? <a href="#" onclick="mostrarCadastro()">Cadastre-se aqui</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Cadastro -->
+    <div id="tela-cadastro" class="tela-login" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="https://static.vecteezy.com/system/resources/previews/018/986/541/non_2x/portrait-of-a-welsh-corgi-dog-illustration-dog-face-logo-vector.jpg" 
+                     alt="Pet" class="login-logo">
+                <h1>Criar Nova Conta</h1>
+                <p>Cadastre-se no sistema</p>
+            </div>
+
+            <form id="form-cadastro" class="form-login">
+                <div class="form-group">
+                    <label for="cadastro-nome">Nome Completo:</label>
+                    <input type="text" id="cadastro-nome" required placeholder="Seu nome completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cadastro-email">Email:</label>
+                    <input type="email" id="cadastro-email" required placeholder="seu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cadastro-senha">Senha:</label>
+                    <input type="password" id="cadastro-senha" required placeholder="Mínimo 6 caracteres">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cadastro-tipo">Tipo de Usuário:</label>
+                    <select id="cadastro-tipo" required>
+                        <option value="vendedor">Vendedor</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                
+                <div class="botoes-cadastro">
+                    <button type="submit" class="btn-primario btn-neon">📝 Criar Conta</button>
+                    <button type="button" class="btn-secundario" onclick="mostrarLogin()">↩️ Voltar ao Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sistema Principal (aparece após login) -->
+    <div id="sistema-principal" class="container" style="display: none;">
+        <header>
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="https://static.vecteezy.com/system/resources/previews/018/986/541/non_2x/portrait-of-a-welsh-corgi-dog-illustration-dog-face-logo-vector.jpg" 
+                         alt="Casa De Ração Pet Logo" class="logo">
+                </div>
+                <div class="header-text">
+                    <h1>Casa De Ração Pet</h1>
+                    <p>Sistema de Controle de Estoque | <span id="usuario-logado">Usuário</span></p>
+                </div>
+                <div class="usuario-info">
+                    <span id="nome-usuario">Usuário</span>
+                    <button onclick="sair()" class="btn-sair btn-neon">🚪 Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu de Navegação -->
+        <nav class="menu">
+            <button onclick="mostrarSecao('dashboard')" class="active btn-menu">📊 Dashboard</button>
+            <button onclick="mostrarSecao('produtos')" class="btn-menu">📦 Produtos</button>
+            <button onclick="mostrarSecao('cadastrar')" class="btn-menu">➕ Cadastrar</button>
+            <button onclick="mostrarSecao('graficos')" class="btn-menu">📈 Gráficos</button>
+            <button onclick="mostrarSecao('alertas')" class="btn-menu">🔔 Alertas</button>
+            <button onclick="mostrarSecao('usuarios')" id="btn-usuarios" style="display: none;" class="btn-menu">👥 Usuários</button>
+        </nav>
+
+        <!-- Seções do Sistema -->
+        <main>
+            <!-- Dashboard -->
+            <section id="dashboard" class="secao ativa">
+                <h2>📊 Dashboard</h2>
+                <div class="cards">
+                    <div class="card card-hover">
+                        <h3>Total de Produtos</h3>
+                        <span id="total-produtos">0</span>
+                    </div>
+                    <div class="card card-hover">
+                        <h3>Em Estoque Baixo</h3>
+                        <span id="total-alertas" class="alerta">0</span>
+                    </div>
+                    <div class="card card-hover">
+                        <h3>Valor Total</h3>
+                        <span id="valor-total">R$ 0,00</span>
+                    </div>
+                    <div class="card card-hover">
+                        <h3>Usuários Online</h3>
+                        <span id="usuarios-online">1</span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="dashboard-main">
+                        <div class="acoes-rapidas">
+                            <button onclick="mostrarSecao('cadastrar')" class="btn-primario btn-neon">➕ Novo Produto</button>
+                            <button onclick="carregarAlertas()" class="btn-secundario btn-neon">🔔 Ver Alertas</button>
+                            <button onclick="mostrarSecao('graficos')" class="btn-secundario btn-neon">📈 Ver Gráficos</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-sidebar">
+                        <div class="widget">
+                            <h4>⚡ Ações Rápidas</h4>
+                            <div class="quick-actions">
+                                <button onclick="registrarVendaRapida()" class="btn-action">💰 Venda Rápida</button>
+                                <button onclick="gerarRelatorio()" class="btn-action">📋 Relatório</button>
+                                <button onclick="verEstoqueCritico()" class="btn-action">🚨 Estoque Crítico</button>
+                            </div>
+                        </div>
+                        
+                        <div class="widget">
+                            <h4>📈 Estatísticas Hoje</h4>
+                            <div class="stats-today">
+                                <div class="stat-item">
+                                    <span>Vendas:</span>
+                                    <strong id="vendas-hoje">0</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Faturamento:</span>
+                                    <strong id="faturamento-hoje">R$ 0,00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista de Produtos -->
+            <section id="produtos" class="secao">
+                <h2>📦 Todos os Produtos</h2>
+                <div class="filtros">
+                    <input type="text" id="buscar-produto" placeholder="🔍 Buscar produto..." onkeyup="filtrarProdutos()">
+                </div>
+                <div id="lista-produtos" class="lista-produtos">
+                    <!-- Produtos serão carregados aqui -->
+                </div>
+            </section>
+
+            <!-- Cadastrar Produto - VERSÃO MODERNIZADA -->
+            <section id="cadastrar" class="secao">
+                <div class="form-section-container">
+                    <div class="form-sidebar">
+                        <div class="sidebar-widget">
+                            <h4>💡 Dicas de Cadastro</h4>
+                            <ul class="tips-list">
+                                <li>Use nomes claros e descritivos</li>
+                                <li>Defina estoque mínimo para alertas</li>
+                                <li>Adicione fotos para identificação</li>
+                                <li>Mantenha preços atualizados</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-widget">
+                            <h4>📊 Estatísticas</h4>
+                            <div class="stats-mini">
+                                <div class="stat-mini">
+                                    <span>Produtos Cadastrados</span>
+                                    <strong id="total-produtos-mini">0</strong>
+                                </div>
+                                <div class="stat-mini">
+                                    <span>Em Alerta</span>
+                                    <strong id="alertas-mini">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-main">
+                        <div class="form-produto-moderno">
+                            <div class="form-header">
+                                <span class="form-icon">📦</span>
+                                <h2>Cadastrar Novo Produto</h2>
+                                <p>Preencha os dados do produto abaixo</p>
+                            </div>
+
+                            <form id="form-produto">
+                                <div class="form-group">
+                                    <label for="nome">Nome do Produto:</label>
+                                    <input type="text" id="nome" required placeholder="Digite o nome do produto">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="preco">Preço (R$):</label>
+                                    <input type="number" id="preco" step="0.01" required placeholder="0.00">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="estoque">Quantidade em Estoque:</label>
+                                    <input type="number" id="estoque" required placeholder="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="minimo">Estoque Mínimo (Alerta):</label>
+                                    <input type="number" id="minimo" value="5" placeholder="5">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="foto">URL da Foto:</label>
+                                    <input type="text" id="foto" placeholder="https://exemplo.com/foto.jpg">
+                                </div>
+                                
+                                <button type="submit" class="btn-salvar-produto btn-neon">
+                                    💾 Salvar Produto
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="form-sidebar">
+                        <div class="sidebar-widget">
+                            <h4>🔄 Últimos Cadastros</h4>
+                            <div id="ultimos-cadastros" class="last-items">
+                                <!-- Últimos produtos cadastrados -->
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-widget">
+                            <h4>🚨 Alertas Ativos</h4>
+                            <div id="alertas-rapidos" class="quick-alerts">
+                                <!-- Alertas rápidos -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SISTEMA DE UPLOAD DE IMAGEM ==================== -->
+                <div class="upload-section">
+                    <div class="upload-header">
+                        <span class="upload-icon">📸</span>
+                        <h3>Reconhecimento Automático por Imagem</h3>
+                        <p>Faça upload de uma imagem para cadastrar produtos automaticamente</p>
+                    </div>
+                    
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-content">
+                            <span class="upload-icon-large">📷</span>
+                            <h4>Arraste e solte a imagem aqui</h4>
+                            <p>ou</p>
+                            <button class="btn-primario btn-neon" onclick="document.getElementById('file-input').click()">
+                                📁 Selecionar Arquivo
+                            </button>
+                            <input type="file" id="file-input" accept="image/*" style="display: none" onchange="processarImagem(this.files[0])">
+                        </div>
+                    </div>
+                    
+                    <div id="upload-preview" class="upload-preview" style="display: none;">
+                        <div class="preview-header">
+                            <h4>Pré-visualização</h4>
+                            <button class="btn-secundario" onclick="limparUpload()">🔄 Nova Imagem</button>
+                        </div>
+                        <div class="preview-content">
+                            <img id="preview-image" src="" alt="Pré-visualização">
+                            <div class="preview-info">
+                                <h5>Produtos Detectados:</h5>
+                                <div id="produtos-detectados" class="produtos-lista">
+                                    <!-- Produtos detectados aparecerão aqui -->
+                                </div>
+                                <button id="btn-cadastrar-auto" class="btn-primario btn-neon" onclick="cadastrarProdutosAutomaticos()">
+                                    ✅ Cadastrar Produtos Detectados
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="upload-loading" class="upload-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p>Analisando imagem e detectando produtos...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficos e Estatísticas - VERSÃO MELHORADA -->
+            <section id="graficos" class="secao">
+                <div class="graficos-header">
+                    <h2>📈 Análise de Vendas e Estoque</h2>
+                    <p>Visualize insights importantes sobre seu negócio</p>
+                </div>
+                
+                <div class="filtros-graficos">
+                    <div class="filtro-group">
+                        <label for="periodo">📅 Período:</label>
+                        <select id="periodo" onchange="atualizarGraficos()">
+                            <option value="7">Últimos 7 dias</option>
+                            <option value="30" selected>Últimos 30 dias</option>
+                            <option value="90">Últimos 3 meses</option>
+                            <option value="365">Último ano</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filtro-group">
+                        <label for="produtoSelect">📦 Produto:</label>
+                        <select id="produtoSelect" onchange="atualizarGraficos()">
+                            <option value="todos">Todos os Produtos</option>
+                            <!-- Produtos serão carregados dinamicamente via JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <button onclick="exportarDados()" class="btn-exportar btn-neon">
+                        📥 Exportar Relatório
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-graficos" class="loading-graficos" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Carregando dados dos gráficos...</p>
+                </div>
+
+                <div class="graficos-container">
+                    <div class="grafico-card card-hover">
+                        <div class="grafico-header">
+                            <h3>📦 Vendas por Produto</h3>
+                            <span class="grafico-subtitle">Quantidade vendida</span>
+                        </div>
+                        <div class="grafico-wrapper">
+                            <canvas id="graficoVendas"></canvas>
+                        </div>
+                        <div class="grafico-legenda" id="legenda-vendas">
+                            <!-- Legenda será gerada dinamicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="grafico-card card-hover">
+                        <div class="grafico-header">
+                            <h3>💰 Faturamento</h3>
+                            <span class="grafico-subtitle">Valor em R$</span>
+                        </div>
+                        <div class="grafico-wrapper">
+                            <canvas id="graficoFaturamento"></canvas>
+                        </div>
+                        <div class="grafico-info">
+                            <span id="total-faturamento">Total: R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grafico-card card-hover">
+                        <div class="grafico-header">
+                            <h3>📊 Tendência de Vendas</h3>
+                            <span class="grafico-subtitle">Média diária</span>
+                        </div>
+                        <div class="grafico-wrapper">
+                            <canvas id="graficoMedia"></canvas>
+                        </div>
+                        <div class="grafico-info">
+                            <span id="media-atual">Média atual: 0/dia</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grafico-card card-hover">
+                        <div class="grafico-header">
+                            <h3>🔄 Situação do Estoque</h3>
+                            <span class="grafico-subtitle">Produtos x Estoque Mínimo</span>
+                        </div>
+                        <div class="grafico-wrapper">
+                            <canvas id="graficoMovimentacao"></canvas>
+                        </div>
+                        <div class="grafico-info">
+                            <span id="alertas-ativos">Alertas: 0 produtos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="estatisticas-container">
+                    <div class="estatistica-card card-hover">
+                        <div class="estatistica-icon">🏆</div>
+                        <h4>Produto Mais Vendido</h4>
+                        <div id="produto-mais-vendido" class="estatistica-valor">-</div>
+                        <div class="estatistica-desc">Em quantidade</div>
+                    </div>
+                    <div class="estatistica-card card-hover">
+                        <div class="estatistica-icon">💰</div>
+                        <h4>Maior Faturamento</h4>
+                        <div id="maior-faturamento" class="estatistica-valor">-</div>
+                        <div class="estatistica-desc">Em valor</div>
+                    </div>
+                    <div class="estatistica-card card-hover">
+                        <div class="estatistica-icon">📅</div>
+                        <h4>Média Diária</h4>
+                        <div id="media-diaria" class="estatistica-valor">-</div>
+                        <div class="estatistica-desc">Vendas por dia</div>
+                    </div>
+                    <div class="estatistica-card card-hover">
+                        <div class="estatistica-icon">🛑</div>
+                        <h4>Produto Parado</h4>
+                        <div id="produto-parado" class="estatistica-valor">-</div>
+                        <div class="estatistica-desc">Sem vendas</div>
+                    </div>
+                </div>
+
+                <div class="graficos-actions">
+                    <button onclick="atualizarGraficos()" class="btn-atualizar btn-neon">
+                        🔄 Atualizar Dados
+                    </button>
+                    <button onclick="imprimirRelatorio()" class="btn-secundario btn-neon">
+                        🖨️ Imprimir Relatório
+                    </button>
+                </div>
+            </section>
+
+            <!-- Alertas -->
+            <section id="alertas" class="secao">
+                <h2>🔔 Alertas de Estoque Baixo</h2>
+                <div id="lista-alertas" class="lista-alertas">
+                    <!-- Alertas serão carregados aqui -->
+                </div>
+            </section>
+
+            <!-- Gerenciar Usuários -->
+            <section id="usuarios" class="secao">
+                <h2>👥 Gerenciar Usuários</h2>
+                
+                <div class="acoes-rapidas">
+                    <button onclick="mostrarCadastroUsuario()" class="btn-primario btn-neon">➕ Novo Usuário</button>
+                </div>
+
+                <div class="lista-usuarios">
+                    <h3>Usuários do Sistema</h3>
+                    <div id="lista-usuarios" class="lista-usuarios-container">
+                        <!-- Usuários serão carregados aqui -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Produto -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <h2>✏️ Editar Produto</h2>
+            <form id="form-editar">
+                <input type="hidden" id="editar-id">
+                
+                <div class="form-group">
+                    <label for="editar-nome">Nome:</label>
+                    <input type="text" id="editar-nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar-preco">Preço:</label>
+                    <input type="number" id="editar-preco" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar-estoque">Estoque:</label>
+                    <input type="number" id="editar-estoque" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar-minimo">Estoque Mínimo:</label>
+                    <input type="number" id="editar-minimo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar-foto">Foto URL:</label>
+                    <input type="text" id="editar-foto">
+                </div>
+                
+                <div class="botoes-modal">
+                    <button type="submit" class="btn-primario btn-neon">💾 Salvar</button>
+                    <button type="button" class="btn-secundario" onclick="fecharModal()">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- ✅ CÓDIGO ADICIONAL PARA CARREGAMENTO DINÂMICO DO CHART.JS -->
+    <script>
+        // Função para garantir que Chart.js seja carregado
+        function carregarChartJSDinamicamente() {
+            if (typeof Chart === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+                script.onload = function() {
+                    console.log('Chart.js carregado com sucesso!');
+                    // Inicializar gráficos após carregamento
+                    if (typeof inicializarGraficos === 'function') {
+                        inicializarGraficos();
+                    }
+                };
+                script.onerror = function() {
+                    console.error('Erro ao carregar Chart.js');
+                };
+                document.head.appendChild(script);
+            }
+        }
+
+        // Carregar Chart.js quando a página estiver pronta
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarChartJSDinamicamente();
+        });
+
+        // ✅ FUNÇÃO AUXILIAR PARA ATUALIZAR GRÁFICOS
+        function atualizarGraficosComProduto() {
+            if (typeof carregarDadosGraficos === 'function') {
+                carregarDadosGraficos();
+            }
+        }
+
+        // ✅ FUNÇÃO AUXILIAR PARA EXPORTAR DADOS
+        async function exportarDadosComFiltro() {
+            if (typeof exportarDados === 'function') {
+                await exportarDados();
+            } else {
+                alert('❌ Função de exportação não disponível. Recarregue a página.');
+            }
+        }
+
+        // ✅ NOVA FUNÇÃO PARA IMPRIMIR RELATÓRIO
+        function imprimirRelatorio() {
+            window.print();
+        }
+
+        // ✅ FUNÇÃO PARA MOSTRAR/OCULTAR LOADING
+        function toggleLoadingGraficos(mostrar) {
+            const loading = document.getElementById('loading-graficos');
+            const container = document.querySelector('.graficos-container');
+            
+            if (mostrar) {
+                loading.style.display = 'flex';
+                container.style.opacity = '0.5';
+            } else {
+                loading.style.display = 'none';
+                container.style.opacity = '1';
+            }
+        }
+
+        // ✅ FUNÇÕES AUXILIARES PARA NOVOS COMPONENTES
+        function registrarVendaRapida() {
+            mostrarSecao('produtos');
+            mostrarToast('Selecione um produto para registrar venda rápida', 'info');
+        }
+
+        function gerarRelatorio() {
+            mostrarSecao('graficos');
+            mostrarToast('Gerando relatório completo...', 'info');
+        }
+
+        function verEstoqueCritico() {
+            mostrarSecao('alertas');
+            mostrarToast('Mostrando produtos com estoque crítico', 'warning');
+        }
+
+        // ✅ SISTEMA DE NOTIFICAÇÕES TOAST
+        function mostrarToast(mensagem, tipo = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${tipo}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${tipo === 'success' ? '✅' : tipo === 'error' ? '❌' : tipo === 'warning' ? '⚠️' : 'ℹ️'}</span>
+                <span class="toast-message">${mensagem}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            document.getElementById('toast-container').appendChild(toast);
+            
+            // Auto-remove após 5 segundos
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

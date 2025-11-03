@@ -1,0 +1,5 @@
+cd C:\
+mkdir meu-estoque
+cd meu-estoque
+mkdir backend
+cd backend
